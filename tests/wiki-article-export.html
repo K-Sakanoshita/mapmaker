@@ -85,6 +85,10 @@ const Marker = new MarkerControl(), SVGCont = new SVGControl();
                 check('SVG and PNG generated',saved.length===2&&saved[1].blob.type==='image/png'&&saved[1].blob.size>0);
             }
         }
+        const replacement = {mapmaker_id:'node/1'};
+        Marker.markers.wikipedia[0] = replacement;
+        card.querySelector('.wiki-article-close').click();
+        check('close button removes the card after POI marker replacement', !card.isConnected && Marker.get('wikipedia','node/1') === replacement);
         document.querySelector('#result').textContent='PASS '+JSON.stringify(checks);
     } catch(error) { document.querySelector('#result').textContent='FAIL '+error.stack; }
 })();
