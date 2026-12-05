@@ -1,13 +1,14 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-let button, image, removed = [];
+let button, controls, image, removed = [];
 const box = vm.createContext({
     document:require('./helpers/dom.cjs').document, URL, console, glot: { get: () => '閉じる' }, map: { closePopup() {}, removeLayer(marker) { removed.push(marker); } },
     QRCode: class { svg() { return '<svg></svg>'; } },
     MapEngine: {
         LatLng: class {}, divIcon(options) {
             button = options.html.querySelector(".wiki-article-close");
+            controls = options.html.querySelector(".wiki-article-controls");
             image = options.html.querySelector("img");
             return options;
         },
@@ -39,7 +40,7 @@ const article = marker.markers.wikipedia[0][1];
 assert.equal(marker.markers.wikipedia[0][0], original);
 for (const name of ['pointerdown','mousedown','touchstart','dblclick']) {
     let stopped = false;
-    button.events[name]({ stopPropagation() { stopped = true; } });
+    controls.events[name]({ stopPropagation() { stopped = true; } });
     assert.ok(stopped, `${name} does not start map/marker interaction`);
 }
 let prevented = false, stopped = false;

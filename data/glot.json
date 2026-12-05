@@ -307,6 +307,38 @@
         "ja": "閉じる",
         "en": "close"
     },
+    "wiki_card_controls": {
+        "ja": "WikipediaのQRカード設定",
+        "en": "Wikipedia QR card settings"
+    },
+    "wiki_card_small_text": {
+        "ja": "文字サイズを小さくする",
+        "en": "Use smaller text"
+    },
+    "wiki_card_image": {
+        "ja": "画像",
+        "en": "Image"
+    },
+    "wiki_card_text": {
+        "ja": "記事",
+        "en": "Text"
+    },
+    "wiki_card_width": {
+        "ja": "幅",
+        "en": "Width"
+    },
+    "wiki_card_hide_image": {
+        "ja": "画像を隠す",
+        "en": "Hide image"
+    },
+    "wiki_card_hide_text": {
+        "ja": "記事を隠す",
+        "en": "Hide article"
+    },
+    "wiki_card_compact": {
+        "ja": "カードの幅を狭くする",
+        "en": "Use a narrower card"
+    },
     "button_yes": {
         "ja": "はい",
         "en": "YES"

@@ -545,30 +545,50 @@ img.icon_normal {
 
 .qr_code {
     position: relative;
-    border: 1px;
-    border-style: solid;
+    width: min(640px, calc(100vw - 16px));
+    border: 1px solid;
 }
 
+.qr_code.wiki-article-compact { width: min(440px, 78vw); }
+.qr_code .wiki-article-text { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.qr_code .wiki-article-small-text { font-size: .8em; }
+.qr_code .wiki-article-thumbnail { min-width: 0; max-width: 45%; }
+.qr_code .wiki-article-thumbnail img { display: block; max-width: 100%; height: auto; max-height: 128px; object-fit: contain; }
 
-.wiki-article-close {
+.qr_code .wiki-article-controls {
     position: absolute;
-    top: -16px;
-    right: -16px;
+    bottom: 100%;
+    left: 4px;
+    margin-bottom: 2px;
     z-index: 1;
-    width: 32px;
-    height: 32px;
+    display: flex;
+    gap: 4px;
+}
+/* Keep the controls still while pressed despite the shared button:active rule. */
+.qr_code .wiki-article-controls button {
+    position: static;
+    width: 42px;
+    height: 40px;
     padding: 0;
     border: 1px solid #777;
-    border-radius: 50%;
+    border-radius: 8px;
     background: #fff;
     color: #222;
-    font: 18px/1 sans-serif;
+    font: 13px/1 sans-serif;
     cursor: pointer;
     display: grid;
     place-items: center;
 }
-.wiki-article-close:hover { background: #eee; }
-.wiki-article-close:focus-visible { outline: 2px solid #0d6efd; outline-offset: 2px; }
+.qr_code .wiki-article-controls button:hover { background: #eee; }
+.qr_code .wiki-article-controls button[aria-pressed="true"] { background: #dbeafe; border-color: #0d6efd; }
+.qr_code .wiki-article-controls button:disabled { opacity: .55; cursor: default; }
+.qr_code .wiki-article-controls button:focus-visible { outline: 2px solid #0d6efd; outline-offset: 2px; }
+
+@media (max-width: 575px) {
+    .qr_code { flex-wrap: wrap; }
+    .qr_code .wiki-article-text { flex-basis: 100%; order: 1; }
+    .qr_code .wiki-article-thumbnail { flex: 1; max-width: unset; }
+}
 
 /* 共通：flex子要素の高さ計算が崩れないように */
 #editbar {

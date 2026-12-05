@@ -9,7 +9,6 @@ body { margin: 0; font: 16px/1.5 Arial; }
 .p-1 { padding: 4px; }
 .p-2 { padding: 8px; }
 .bg-light { background: #fafafa; }
-.qr_code { width: 640px; }
 </style>
 <link rel="stylesheet" href="../css/basemenu.css">
 <div id="mapid"></div><pre id="result">PENDING</pre>
@@ -17,6 +16,7 @@ body { margin: 0; font: 16px/1.5 Arial; }
 <script>
 const Conf = { effect: { text: { color: 'black' } } }, glot = { get: () => ' (Wikipedia)' };
 const map = { closePopup() {}, removeLayer(marker) { marker.remove(); }, getSize: () => ({x:1000,y:700}),
+    latLngToLayerPoint: () => ({x:120,y:80}),
     options: { crs: { project: p => ({x:p.lng,y:p.lat}) } } };
 const Basic = { ImageToBase64(src, callback) { callback(src); } };
 const MapEngine = {
@@ -77,7 +77,7 @@ const Marker = new MarkerControl(), SVGCont = new SVGControl();
                 const span=card.querySelector('span'), range=document.createRange();range.selectNodeContents(span);
                 check('text keeps browser line breaks',root.querySelectorAll('text').length===range.getClientRects().length);
                 const outText=new XMLSerializer().serializeToString(svg);
-                check('close button excluded',!outText.includes('✕')&&!outText.includes('wiki-article-close'));
+                check('card controls excluded',!outText.includes('✕')&&!outText.includes('wiki-article-controls'));
                 const saved=[];
                 SVGCont.buildSVG=async()=>({outText,canvas_width:1000,canvas_height:700});
                 SVGCont._saveBlob=(blob,type)=>saved.push({blob,type});
@@ -85,6 +85,34 @@ const Marker = new MarkerControl(), SVGCont = new SVGControl();
                 check('SVG and PNG generated',saved.length===2&&saved[1].blob.type==='image/png'&&saved[1].blob.size>0);
             }
         }
+        const [smallText, hideImage, hideText, narrow] = card.querySelectorAll('.wiki-article-controls button');
+        const width = card.offsetWidth;
+        const span = card.querySelector('.wiki-article-text span');
+        const fontSize = parseFloat(getComputedStyle(span).fontSize);
+        smallText.click();
+        narrow.click();
+        const reducedSize = parseFloat(getComputedStyle(span).fontSize);
+        check('font and width are reduced', reducedSize < fontSize && card.offsetWidth < width);
+        const exportCard = () => {
+            const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+            const images = [];
+            SVGCont.appendWikipediaArticle(svg,marker,0,0,0.5,images);
+            return {svg,images};
+        };
+        const compact = exportCard();
+        check('reduced font and width are exported', near(+compact.svg.querySelector('text').getAttribute('font-size'), reducedSize / 2)
+            && near(+compact.svg.querySelector('rect').getAttribute('width'), card.getBoundingClientRect().width / 2));
+        hideImage.click();
+        hideText.click();
+        const hidden = exportCard();
+        check('hidden content is excluded from export', !hidden.images.length && !hidden.svg.querySelector('text') && hidden.svg.querySelector('svg'));
+        hideImage.click();
+        hideText.click();
+        smallText.click();
+        narrow.click();
+        const restored = exportCard();
+        check('all adjustments are reversible', restored.images.length && restored.svg.querySelector('text')
+            && card.offsetWidth === width && parseFloat(getComputedStyle(span).fontSize) === fontSize);
         const replacement = {mapmaker_id:'node/1'};
         Marker.markers.wikipedia[0] = replacement;
         card.querySelector('.wiki-article-close').click();
