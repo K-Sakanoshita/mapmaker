@@ -562,7 +562,11 @@ img.icon_normal {
     margin-bottom: 2px;
     z-index: 1;
     display: flex;
-    gap: 4px;
+    padding: 2px;
+    border: 1px solid #777;
+    border-radius: 9px;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .2);
 }
 /* Keep the controls still while pressed despite the shared button:active rule. */
 .qr_code .wiki-article-controls button {
@@ -570,17 +574,30 @@ img.icon_normal {
     width: 42px;
     height: 40px;
     padding: 0;
-    border: 1px solid #777;
-    border-radius: 8px;
-    background: #fff;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
     color: #222;
-    font: 13px/1 sans-serif;
     cursor: pointer;
     display: grid;
     place-items: center;
 }
+.wiki-article-controls svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+.qr_code .wiki-article-controls .wiki-article-close {
+    margin-left: 2px;
+    border-left: 1px solid #ddd;
+}
 .qr_code .wiki-article-controls button:hover { background: #eee; }
-.qr_code .wiki-article-controls button[aria-pressed="true"] { background: #dbeafe; border-color: #0d6efd; }
+.qr_code .wiki-article-controls button[aria-pressed="true"] { background: #dbeafe; color: #174e9e; }
 .qr_code .wiki-article-controls button:disabled { opacity: .55; cursor: default; }
 .qr_code .wiki-article-controls button:focus-visible { outline: 2px solid #0d6efd; outline-offset: 2px; }
 

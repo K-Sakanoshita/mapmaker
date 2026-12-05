@@ -315,18 +315,6 @@
         "ja": "文字サイズを小さくする",
         "en": "Use smaller text"
     },
-    "wiki_card_image": {
-        "ja": "画像",
-        "en": "Image"
-    },
-    "wiki_card_text": {
-        "ja": "記事",
-        "en": "Text"
-    },
-    "wiki_card_width": {
-        "ja": "幅",
-        "en": "Width"
-    },
     "wiki_card_hide_image": {
         "ja": "画像を隠す",
         "en": "Hide image"

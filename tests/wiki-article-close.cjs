@@ -35,7 +35,7 @@ assert.equal(marker.wikipediaThumbnailURL(thumbnail.replace('thumb.wikimedia.org
 assert.equal(marker.wikipediaThumbnailURL(thumbnail.replace('https:', 'http:')), '');
 assert.equal(button.className, 'wiki-article-close');
 assert.equal(button.attributes['aria-label'], '閉じる');
-assert.equal(button.textContent, '✕');
+assert.match(button.innerHTML, /<svg .*aria-hidden="true"/);
 const article = marker.markers.wikipedia[0][1];
 assert.equal(marker.markers.wikipedia[0][0], original);
 for (const name of ['pointerdown','mousedown','touchstart','dblclick']) {
