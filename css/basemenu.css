@@ -545,11 +545,13 @@ img.icon_normal {
 
 .qr_code {
     position: relative;
-    width: min(640px, calc(100vw - 16px));
+    box-sizing: border-box;
+    width: min(var(--wiki-article-width, var(--wiki-article-default-width, 640px)), calc(100vw - 16px));
     border: 1px solid;
 }
 
-.qr_code.wiki-article-compact { width: min(440px, 78vw); }
+.qr_code:has(.wiki-article-text:not([hidden])) { container: wiki-card / inline-size; flex-wrap: wrap; }
+.qr_code.wiki-article-compact { --wiki-article-default-width: min(440px, 78vw); }
 .qr_code .wiki-article-text { min-width: 0; flex: 1; overflow-wrap: anywhere; }
 .qr_code .wiki-article-small-text { font-size: .8em; }
 .qr_code .wiki-article-thumbnail { min-width: 0; max-width: 45%; }
@@ -581,6 +583,7 @@ img.icon_normal {
     cursor: pointer;
     display: grid;
     place-items: center;
+    touch-action: manipulation;
 }
 .wiki-article-controls svg {
     width: 21px;
@@ -601,10 +604,58 @@ img.icon_normal {
 .qr_code .wiki-article-controls button:disabled { opacity: .55; cursor: default; }
 .qr_code .wiki-article-controls button:focus-visible { outline: 2px solid #0d6efd; outline-offset: 2px; }
 
-@media (max-width: 575px) {
-    .qr_code { flex-wrap: wrap; }
+.qr_code .wiki-article-resize {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    background: rgba(255, 255, 255, .94);
+    color: #222;
+    cursor: ew-resize;
+    touch-action: none;
+}
+.qr_code .wiki-article-resize::after {
+    content: "";
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    width: 14px;
+    height: 14px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+}
+.qr_code .wiki-article-resize:focus-visible { outline: 2px solid #0d6efd; outline-offset: -2px; }
+
+@container wiki-card (max-width: 440px) {
     .qr_code .wiki-article-text { flex-basis: 100%; order: 1; }
     .qr_code .wiki-article-thumbnail { flex: 1; max-width: unset; }
+}
+
+@container wiki-card (max-width: 280px) {
+    .qr_code .wiki-article-qr,
+    .qr_code .wiki-article-thumbnail {
+        box-sizing: border-box;
+        flex: 0 0 100%;
+        text-align: center;
+    }
+    .qr_code .wiki-article-thumbnail:not([hidden]) { display: flex; justify-content: center; }
+    .qr_code .wiki-article-thumbnail img { width: 128px; max-height: none; }
+}
+
+.qr_code:has(.wiki-article-text[hidden]) {
+    width: max-content;
+    max-width: min(var(--wiki-article-width, var(--wiki-article-default-width, 640px)), calc(100vw - 16px));
+}
+.qr_code:has(.wiki-article-text[hidden]) .wiki-article-thumbnail {
+    flex: 0 1 auto;
+    max-width: min(196px, calc(100% - 138px));
+}
+.qr_code:has(.wiki-article-text[hidden]):has(.wiki-article-thumbnail[hidden]) .wiki-article-resize {
+    display: none;
 }
 
 /* 共通：flex子要素の高さ計算が崩れないように */
@@ -1033,8 +1084,11 @@ img.icon_normal {
 .line-width-controls input { min-width: 0; font-size: 20px; text-align: center; }
 .line-width-error { color: #b02a37; font-size: 13px; margin-bottom: 8px; }
 
-/* Enlarge the existing map navigation controls on phones. */
+#basemapControl summary { list-style: none; cursor: pointer; background: white; border-radius: 4px; display: flex; align-items: center; justify-content: center; width: 29px; height: 29px; padding: 0; box-shadow: 0 0 0 2px rgba(0, 0, 0, .1); }
+
+/* Keep the bottom-right map controls the same size on phones. */
 @media (max-width: 767.98px) {
+    #basemapControl summary,
     #mapid .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group > button:is(
         .maplibregl-ctrl-zoom-in, .maplibregl-ctrl-zoom-out,
         .maplibregl-ctrl-compass, .maplibregl-ctrl-geolocate) {
@@ -1200,11 +1254,9 @@ img.icon_normal {
 /* Background selection is available while choosing the map area. */
 #basemapControl { position: relative; clear: both; color: #212529; font-size: 14px; }
 #basemapControl[hidden] { display: none; }
-#basemapControl summary { list-style: none; cursor: pointer; background: white; border-radius: 4px; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; box-shadow: 0 0 0 2px #0002; }
 #basemapControl summary::-webkit-details-marker { display: none; }
 #basemapControl .basemap-options { position: absolute; right: 0; bottom: calc(100% + 8px); width: max-content; max-width: calc(100vw - 24px); padding: 6px; background: white; border-radius: 4px; box-shadow: 0 2px 10px #0004; }
 #basemapControl label { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px; cursor: pointer; }
 #basemapControl label:hover { background: #edf5ee; }
 #basemapControl input { accent-color: #198754; }
 #basemapControl summary:focus-visible { outline: 3px solid #198754; outline-offset: 2px; }
-@media (max-width: 991.98px) { #basemapControl summary { width: 44px; height: 44px; } }

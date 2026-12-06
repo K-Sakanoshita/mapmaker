@@ -327,6 +327,10 @@
         "ja": "カードの幅を狭くする",
         "en": "Use a narrower card"
     },
+    "wiki_card_resize": {
+        "ja": "カード幅を変更（ドラッグまたは左右キー）",
+        "en": "Resize card width (drag or use arrow keys)"
+    },
     "button_yes": {
         "ja": "はい",
         "en": "YES"

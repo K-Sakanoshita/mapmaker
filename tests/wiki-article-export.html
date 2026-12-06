@@ -16,6 +16,7 @@ body { margin: 0; font: 16px/1.5 Arial; }
 <script>
 const Conf = { effect: { text: { color: 'black' } } }, glot = { get: () => ' (Wikipedia)' };
 const map = { closePopup() {}, removeLayer(marker) { marker.remove(); }, getSize: () => ({x:1000,y:700}),
+    getContainer: () => document.getElementById('mapid'),
     latLngToLayerPoint: () => ({x:120,y:80}),
     options: { crs: { project: p => ({x:p.lng,y:p.lat}) } } };
 const Basic = { ImageToBase64(src, callback) { callback(src); } };
@@ -103,10 +104,17 @@ const Marker = new MarkerControl(), SVGCont = new SVGControl();
         const compact = exportCard();
         check('reduced font and width are exported', near(+compact.svg.querySelector('text').getAttribute('font-size'), reducedSize / 2)
             && near(+compact.svg.querySelector('rect').getAttribute('width'), card.getBoundingClientRect().width / 2));
-        hideImage.click();
         hideText.click();
+        const photoOnly = exportCard();
+        const qrWidth = card.querySelector('.wiki-article-qr').offsetWidth;
+        const photoWidth = card.querySelector('.wiki-article-thumbnail').offsetWidth;
+        check('QR and photo fill the frame when the article is hidden', card.offsetWidth === qrWidth + photoWidth + 2
+            && photoOnly.images.length === 1 && !photoOnly.svg.querySelector('text'));
+        hideImage.click();
         const hidden = exportCard();
         check('hidden content is excluded from export', !hidden.images.length && !hidden.svg.querySelector('text') && hidden.svg.querySelector('svg'));
+        check('QR-only frame is trimmed on screen and in export', card.offsetWidth === qrWidth + 2
+            && near(+hidden.svg.querySelector('rect').getAttribute('width'), card.offsetWidth / 2));
         hideImage.click();
         hideText.click();
         smallText.click();
@@ -114,6 +122,39 @@ const Marker = new MarkerControl(), SVGCont = new SVGControl();
         const restored = exportCard();
         check('all adjustments are reversible', restored.images.length && restored.svg.querySelector('text')
             && card.offsetWidth === width && parseFloat(getComputedStyle(span).fontSize) === fontSize);
+        const qrBox = card.querySelector('.wiki-article-qr');
+        const photoBox = card.querySelector('.wiki-article-thumbnail');
+        const articleBox = card.querySelector('.wiki-article-text');
+        card.style.setProperty('--wiki-article-width', '320px');
+        check('narrow card moves the article below the QR and photo',
+            near(qrBox.getBoundingClientRect().top, photoBox.getBoundingClientRect().top)
+            && articleBox.getBoundingClientRect().top >= qrBox.getBoundingClientRect().bottom);
+        const image = photoBox.querySelector('img');
+        card.style.setProperty('--wiki-article-width', '260px');
+        const stacked = exportCard();
+        const qrRect = qrBox.querySelector('svg').getBoundingClientRect();
+        const photoRect = image.getBoundingClientRect();
+        check('very narrow card stacks the photo between the QR and article',
+            photoBox.getBoundingClientRect().top >= qrBox.getBoundingClientRect().bottom
+            && articleBox.getBoundingClientRect().top >= photoBox.getBoundingClientRect().bottom);
+        check('stacked photo shares the QR width and center, preserving its aspect ratio',
+            near(photoRect.width, qrRect.width) && near(photoRect.left, qrRect.left)
+            && near(photoRect.width / photoRect.height, 160 / 128));
+        const imageY = (image.getBoundingClientRect().top - marker.getBoundingClientRect().top) / 2;
+        check('stacked photo position and size are exported', near(stacked.images[0]?.y, imageY)
+            && near(stacked.images[0]?.width, image.getBoundingClientRect().width / 2));
+        card.style.removeProperty('--wiki-article-width');
+        if (width > 442) check('widening the card restores a single row',
+            near(articleBox.getBoundingClientRect().top, qrBox.getBoundingClientRect().top));
+        marker.style.left = '80px';
+        const resize = card.querySelector('.wiki-article-resize');
+        const available = map.getContainer().getBoundingClientRect().right - card.getBoundingClientRect().left - 8;
+        const expectedWidth = Math.min(Math.max(228, available), Math.max(228, width - 16));
+        resize.dispatchEvent(new KeyboardEvent('keydown', {key:'ArrowLeft', bubbles:true}));
+        const resized = exportCard();
+        check('custom width is exported without the resize handle', near(card.getBoundingClientRect().width, expectedWidth)
+            && near(+resized.svg.querySelector('rect').getAttribute('width'), expectedWidth / 2)
+            && resized.svg.querySelectorAll('rect').length === 2);
         const replacement = {mapmaker_id:'node/1'};
         Marker.markers.wikipedia[0] = replacement;
         card.querySelector('.wiki-article-close').click();
