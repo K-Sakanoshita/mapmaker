@@ -24,7 +24,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
    assert.equal(await page.locator('#temp_menu a[aria-current="page"]').count(),1);
    assert.equal(await page.locator('#temp_menu a[aria-current="page"] > [glot-model]').getAttribute('glot-model'),expo?'menu_expo2025':'menu_normal_map');
    assert.match(await page.locator('#temp_menu a[aria-current="page"]').innerText(),/^✓/);
-   assert.equal(await page.locator('#temp_menu a:has([glot-model="owner"])').getAttribute('href'),'https://github.com/K-Sakanoshita/mapmaker');
+   assert.equal(await page.locator('#temp_menu a:has([glot-model="owner"])').getAttribute('href'),'https://github.com/armd-02/mapmaker');
    const box=await page.locator('#temp_menu').boundingBox();assert.ok(box.x>=0&&box.x+box.width<=width+1,'menu stays within viewport');
   };
   await page.goto(base+(lang==='en'?'/en/':'/')+'?lang='+lang);await ready();await menu();

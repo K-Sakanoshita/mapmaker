@@ -13,29 +13,21 @@
 
 公開は次の経路で行う。
 
-1. 開発元：`K-Sakanoshita/mapmaker` の `master`
-2. 公開用fork：`armd-02/mapmaker` の `master`
-3. 公開サイト：<https://mapmaker.openacrossbase.net/>
+1. 正本：`armd-02/mapmaker` の `master`
+2. 公開サイト：<https://mapmaker.openacrossbase.net/>
 
-サイトは **armd-02側のGitHub Pages** から配信する。K-Sakanoshita側にPagesやActionsがないことだけで、公開経路が不明と判断しない。
+サイトは **armd-02側のGitHub Pages** から配信する。
+
+旧開発元の `K-Sakanoshita/mapmaker` はアーカイブ済み（読み取り専用）で、そちらへはpushしない。armd-02 はもともとそのforkだが、現在は正本として直接pushする。
 
 ## 「公開してください」と依頼されたとき
 
 1. 差分・関連テスト・READMEを確認し、今回の変更だけをコミットする。
-2. `origin` が `K-Sakanoshita/mapmaker` を指すことを確認して、`master` をpushする。
-3. armd-02のforkが上流の公開コミットを取り込んでいるか確認し、未反映ならリモート同士で同期する。
-4. armd-02側のPagesビルドと、公開サイトの配信内容を確認する。
-5. コミット・push・fork同期・サイト反映を区別して結果を報告する。
+2. `origin` が `armd-02/mapmaker` を指すことを確認して、`master` をpushする。
+3. armd-02側のPagesビルドと、公開サイトの配信内容を確認する。
+4. コミット・push・サイト反映を区別して結果を報告する。
 
-forkの同期には、必要に応じて次のAPIを使う。
-
-```bash
-gh api --method POST repos/armd-02/mapmaker/merge-upstream -f branch=master
-```
-
-- forkがすでに公開コミットを取り込み済みなら、追加の同期操作は不要。
-- fork固有の `CNAME` や履歴を保持し、強制pushやブランチの上書きは行わない。
-- fork同期のために、ローカルの作業ブランチや `origin` をforkへ変更しない。
+- `CNAME`（mapmaker.openacrossbase.net）は armd-02 側のファイルとして保持する。強制pushやブランチの上書きは行わない。
 - Pagesの状態は `armd-02/mapmaker` の設定・ビルドで確認する。
 - サイト反映はHTTPで配信ファイルの内容やバージョンを確認する。push成功だけで反映済みとは報告しない。
-- ユーザーが公開を依頼した場合、このfork同期と反映確認も依頼の範囲に含む。
+- ユーザーが公開を依頼した場合、この反映確認も依頼の範囲に含む。
