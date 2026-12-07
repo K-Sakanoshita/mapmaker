@@ -520,6 +520,7 @@
                 "linecap": "round"
             },
             "tactile_paving": {
+                "opacity": 0,
                 "drawOrder": 1000,
                 "zoom": 15.5,
                 "type": "line",
@@ -756,6 +757,7 @@
                 "linecap": "round"
             },
             "tactile_paving": {
+                "opacity": 0,
                 "drawOrder": 1000,
                 "zoom": 15.5,
                 "type": "line",
@@ -1002,6 +1004,7 @@
                 "linecap": "round"
             },
             "tactile_paving": {
+                "opacity": 0,
                 "drawOrder": 1000,
                 "zoom": 15.5,
                 "type": "line",

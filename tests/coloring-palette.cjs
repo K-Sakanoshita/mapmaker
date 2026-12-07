@@ -38,6 +38,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
   {...path,id:'tactile-paving:way/2',properties:{tactile_paving:'yes'}},
   {...polygon,id:'tactile-paving:node/1',properties:{tactile_paving:'yes'}}
  ];
+ box.Layers.tactile_paving.opacity=1;
  const tactileSvg=exporter.toSVGFromLayers(bbox);
  assert.match(tactileSvg,/<path[^>]*stroke="#8b5a00"[^>]*fill="none"/);
  assert.match(tactileSvg,/<path[^>]*stroke="#8b5a00"[^>]*fill="#ffd353"/);
