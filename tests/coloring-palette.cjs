@@ -31,5 +31,17 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
  assert.equal(await box.SVGCont.previewSVGText(exporter.opts,bbox,{}),svg,'saved worker SVG matches the white-fill/outline export');
  box.LayerCont.setStyle('mono');assert.equal(box.LayerCont.palette,'mono');assert.equal(flatCalls,0);
  box.LayerCont.setStyle('color');assert.equal(box.LayerCont.palette,'color');assert.equal(flatCalls,0);
+ const path={type:'Feature',id:'way/2',properties:{highway:'footway'},
+  geometry:{type:'LineString',coordinates:[[139,35],[139.001,35],[139.001,35.001]]}};
+ box.Layers.highway_alley.geojson=[path];
+ box.Layers.tactile_paving.geojson=[
+  {...path,id:'tactile-paving:way/2',properties:{tactile_paving:'yes'}},
+  {...polygon,id:'tactile-paving:node/1',properties:{tactile_paving:'yes'}}
+ ];
+ const tactileSvg=exporter.toSVGFromLayers(bbox);
+ assert.match(tactileSvg,/<path[^>]*stroke="#8b5a00"[^>]*fill="none"/);
+ assert.match(tactileSvg,/<path[^>]*stroke="#8b5a00"[^>]*fill="#ffd353"/);
+ assert.ok(tactileSvg.indexOf('stroke="#8b5a00"')>tactileSvg.indexOf('stroke="#dfc3c0"'),'paving is drawn above paths');
+ assert.equal(await box.SVGCont.previewSVGText(exporter.opts,bbox,{}),tactileSvg,'worker keeps tactile paving color and order');
  console.log('PASS coloring palette category coverage, white areas/points, dark outlines, 3D preservation, worker export parity and return to existing palettes');
 })().catch(e=>{console.error(e);process.exitCode=1;});

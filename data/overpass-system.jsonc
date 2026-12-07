@@ -231,6 +231,12 @@
                 "attraction=dark_ride"
             ]
         },
+        "tactile_paving": {
+            "overpass": [
+                "nwr[\"tactile_paving\"=\"yes\"]"
+            ],
+            "tags": ["tactile_paving=yes"]
+        },
         "highway_alley": {
             "overpass": [
                 "nwr[\"highway\"~\"^(footway|path|track|cycleway|corridor)$\"]"

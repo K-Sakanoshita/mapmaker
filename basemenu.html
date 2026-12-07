@@ -30,8 +30,8 @@
 
     <div class="row gx-0 mt-0" id="saveMap">
         <div class="col-4 p-1 m-0 save-reset">
-            <button type="button" class="btn btn-light w-100" onclick="mapMaker.clearAll()" aria-label="再選択">
-                <i class="fas fa-vector-square me-1" aria-hidden="true"></i><span glot-model="save_reset_label">再選択</span>
+            <button type="button" class="btn btn-light w-100" onclick="mapMaker.clearAll()" aria-label="作り直す">
+                <i class="fas fa-undo me-1" aria-hidden="true"></i><span glot-model="save_reset_label">作り直す</span>
             </button>
         </div>
         <div class="col-8 p-1 m-0 dropdown save-download">
@@ -87,20 +87,70 @@
 
         <div class="col-6 p-1 m-0" id="colorMenu">
             <button type="button" id="mobileStylesTab" class="btn btn-light w-100" aria-controls="customMap" aria-expanded="false"><i class="fas fa-sliders-h" aria-hidden="true"></i><span glot-model="sheet_adjust">調整</span></button>
-            <button class="btn btn-light ps-0 pe-0 dropdown-toggle w-100" id="ColorSelect" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                <i class="fas fa-palette"></i>
+            <button class="btn btn-light ps-0 pe-0 dropdown-toggle w-100" id="ColorSelect" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-controls="paletteMenu">
+                <i class="fas fa-palette" aria-hidden="true"></i>
                 <span class="menu-button-label" glot-model="select_color"></span>
             </button>
-            <div class="dropdown-menu" aria-labelledby="ColorSelect">
-                <span class="dropdown-item btn ps-1 me-1" onclick="LayerCont.setStyle('color')">
-                    <span class="palette-preview" data-palette="color" aria-hidden="true"></span>
-                    <span glot-model="color_palette"></span></span>
-                <span class="dropdown-item btn ps-1 me-1" onclick="LayerCont.setStyle('mono')">
-                    <span class="palette-preview" data-palette="mono" aria-hidden="true"></span>
-                    <span glot-model="mono_palette"></span></span>
-                <span class="dropdown-item btn ps-1 me-1" onclick="LayerCont.setStyle('coloring')">
-                    <span class="palette-preview" data-palette="coloring" aria-hidden="true"></span>
-                    <span glot-model="coloring_palette"></span></span>
+            <div id="paletteMenu" class="dropdown-menu dropdown-menu-end" aria-labelledby="ColorSelect">
+                <div data-palette-panel="root">
+                    <button type="button" class="dropdown-item palette-option" data-select-palette="color">
+                        <span class="palette-preview" data-palette="color" aria-hidden="true"></span>
+                        <span glot-model="color_palette"></span>
+                    </button>
+                    <button type="button" class="dropdown-item palette-option" data-select-palette="mono">
+                        <span class="palette-preview" data-palette="mono" aria-hidden="true"></span>
+                        <span glot-model="mono_palette"></span>
+                    </button>
+                    <button type="button" class="dropdown-item palette-option" data-select-palette="coloring">
+                        <span class="palette-preview" data-palette="coloring" aria-hidden="true"></span>
+                        <span glot-model="coloring_palette"></span>
+                    </button>
+                    <hr class="dropdown-divider">
+                    <button type="button" class="dropdown-item palette-navigation" data-palette-view="tourism">
+                        <span glot-model="palette_tourism"></span>
+                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="dropdown-item palette-navigation" data-palette-view="accessibility">
+                        <span glot-model="palette_accessibility"></span>
+                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div data-palette-panel="tourism" hidden>
+                    <button type="button" class="dropdown-item palette-navigation" data-palette-view="root">
+                        <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                        <span glot-model="select_color"></span>
+                    </button>
+                    <div class="dropdown-header" glot-model="palette_tourism"></div>
+                    <button type="button" class="dropdown-item palette-option" data-select-palette="guide">
+                        <span class="palette-preview" data-palette="guide" aria-hidden="true"></span>
+                        <span glot-model="palette_guide"></span>
+                    </button>
+                    <button type="button" class="dropdown-item palette-option" data-select-palette="retro">
+                        <span class="palette-preview" data-palette="retro" aria-hidden="true"></span>
+                        <span glot-model="palette_retro"></span>
+                    </button>
+                    <button type="button" class="dropdown-item palette-option" data-select-palette="nature">
+                        <span class="palette-preview" data-palette="nature" aria-hidden="true"></span>
+                        <span glot-model="palette_nature"></span>
+                    </button>
+                </div>
+                <div data-palette-panel="accessibility" hidden>
+                    <button type="button" class="dropdown-item palette-navigation" data-palette-view="root">
+                        <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                        <span glot-model="select_color"></span>
+                    </button>
+                    <div class="dropdown-header" glot-model="palette_accessibility"></div>
+                    <button type="button" class="dropdown-item palette-option" data-select-palette="accessible">
+                        <span class="palette-preview" data-palette="accessible" aria-hidden="true"></span>
+                        <span glot-model="palette_accessible"></span>
+                    </button>
+                    <button type="button" class="dropdown-item palette-option" data-select-palette="wheelchair">
+                        <span class="palette-preview" data-palette="wheelchair" data-palette-keys="background pedestrian highway_alley highway_step building" aria-hidden="true"></span>
+                        <span><span glot-model="palette_wheelchair"></span>
+                            <small class="d-block" glot-model="palette_wheelchair_note"></small>
+                        </span>
+                    </button>
+                </div>
             </div>
         </div>
         <div class="col-6 p-1 m-0 mobile-palette-tab" id="mobilePaletteTab"></div>

@@ -365,31 +365,46 @@ class MapMaker {
         const iconMenu = document.getElementById("menu_list");
         iconMenu.innerHTML = html;
         const iconToggle = document.getElementById('dropdownMenuButton');
-        const iconMenuSpace = () => {
-            const viewport = window.visualViewport;
-            const viewportTop = viewport?.offsetTop || 0;
-            const top = Math.max(viewportTop, document.getElementById('editbar').getBoundingClientRect().top);
-            const bottom = viewportTop + (viewport?.height || window.innerHeight);
-            const rect = iconToggle.getBoundingClientRect();
-            const above = Math.max(0, rect.top - top - 10);
-            const below = Math.max(0, bottom - rect.bottom - 10);
-            iconMenu.style.maxHeight = `${Math.max(above, below)}px`;
-            return above > below ? 'top-start' : 'bottom-start';
-        };
-        new bootstrap.Dropdown(iconToggle, {
-            popperConfig: config => ({
-                ...config, strategy: 'fixed', placement: iconMenuSpace(),
-                modifiers: [
-                    ...config.modifiers,
-                    { name: 'iconMenuHeight', enabled: true, phase: 'beforeRead', fn: () => { iconMenuSpace(); } },
-                    { name: 'flip', options: { boundary: [], rootBoundary: 'viewport', padding: 8 } },
-                    { name: 'preventOverflow', options: { boundary: [], rootBoundary: 'viewport', padding: 8 } }
-                ]
-            })
+        this.scrollableDropdown(iconToggle, iconMenu);
+
+        const paletteToggle = document.getElementById('ColorSelect');
+        const paletteMenu = document.getElementById('paletteMenu');
+        const paletteDropdown = this.scrollableDropdown(paletteToggle, paletteMenu, 'end');
+        const panels = [...paletteMenu.querySelectorAll('[data-palette-panel]')];
+        const options = [...paletteMenu.querySelectorAll('[data-select-palette]')];
+        let openedCategory, rootScroll = 0;
+        paletteToggle.addEventListener('show.bs.dropdown', () => {
+            for (const panel of panels) panel.hidden = panel.dataset.palettePanel !== 'root';
+            paletteMenu.scrollTop = 0;
+            for (const option of options) {
+                const active = option.dataset.selectPalette === LayerCont.palette;
+                option.classList.toggle('active', active);
+                if (active) option.setAttribute('aria-current', 'true');
+                else option.removeAttribute('aria-current');
+            }
         });
-        for (const type of ['wheel', 'touchmove']) {
-            iconMenu.addEventListener(type, event => event.stopPropagation(), { passive: true });
-        }
+        paletteMenu.addEventListener('click', event => {
+            const button = event.target.closest('button');
+            if (!button) return;
+            const { paletteView, selectPalette } = button.dataset;
+            if (paletteView) {
+                event.stopPropagation();
+                if (paletteView !== 'root') {
+                    openedCategory = button;
+                    rootScroll = paletteMenu.scrollTop;
+                }
+                const panel = panels.find(item => item.dataset.palettePanel === paletteView);
+                for (const item of panels) item.hidden = item !== panel;
+                paletteMenu.scrollTop = paletteView === 'root' ? rootScroll : 0;
+                paletteDropdown.update();
+                const focusTarget = paletteView === 'root' ? openedCategory : panel.querySelector('button');
+                focusTarget?.focus({ preventScroll: true });
+            } else if (selectPalette) {
+                paletteDropdown.hide();
+                paletteToggle.focus();
+                LayerCont.setStyle(selectPalette);
+            }
+        });
 
         console.log("Start: make custom panel.")
         for (let panel of Conf.editPanels) {									    // editPanelsに基づいて編集パネルを作成
@@ -446,7 +461,8 @@ class MapMaker {
 
         document.querySelector('.save-reset button').setAttribute('aria-label', glot.get('save_reset_label'));
         for (const preview of document.querySelectorAll('.palette-preview')) {
-            for (const key of ['background', 'park', 'waterArea', 'highway_primary', 'building']) {
+            const keys = (preview.dataset.paletteKeys || 'background park waterArea highway_primary building').split(' ');
+            for (const key of keys) {
                 const chip = document.createElement('span');
                 chip.style.backgroundColor = Conf.style[preview.dataset.palette][key]?.color || '#ffffff';
                 preview.appendChild(chip);
@@ -455,6 +471,34 @@ class MapMaker {
 
         mapMaker.custom(false);	// カスタムモードOFF
         console.log("End: make menu.")
+    }
+
+    scrollableDropdown(toggle, menu, alignment = 'start') {
+        const measure = () => {
+            const viewport = window.visualViewport;
+            const viewportTop = viewport?.offsetTop || 0;
+            const top = Math.max(viewportTop, document.getElementById('editbar').getBoundingClientRect().top);
+            const bottom = viewportTop + (viewport?.height || window.innerHeight);
+            const rect = toggle.getBoundingClientRect();
+            const above = Math.max(0, rect.top - top - 10);
+            const below = Math.max(0, bottom - rect.bottom - 10);
+            menu.style.maxHeight = `${Math.max(above, below)}px`;
+            return `${above > below ? 'top' : 'bottom'}-${alignment}`;
+        };
+        for (const type of ['wheel', 'touchmove']) {
+            menu.addEventListener(type, event => event.stopPropagation(), { passive: true });
+        }
+        return new bootstrap.Dropdown(toggle, {
+            popperConfig: config => ({
+                ...config, strategy: 'fixed', placement: measure(),
+                modifiers: [
+                    ...config.modifiers,
+                    { name: 'menuHeight', enabled: true, phase: 'beforeRead', fn: () => { measure(); } },
+                    { name: 'flip', options: { boundary: [], rootBoundary: 'viewport', padding: 8 } },
+                    { name: 'preventOverflow', options: { boundary: [], rootBoundary: 'viewport', padding: 8 } }
+                ]
+            })
+        });
     }
 
     async openColorPicker(key, button) {
@@ -1059,20 +1103,16 @@ class MapMaker {
                 this.customMode = mode;
                 map.doubleClickZoom.disable();
                 let palette = Conf.style[LayerCont.palette];
+                const acquisitionZoom = this.acquisitionZoom();
                 for (let panel of Conf.editPanels) {									    // editPanelsに基づいて編集パネルを作成
-                    let rems = false;
+                    let hasVisibleRows = false;
                     for (let key of panel.styles) {
-                        let zoom = palette[key].zoom == undefined ? 0 : palette[key].zoom;
-                        let disabled = zoom <= this.acquisitionZoom() ? "remove" : "add";
-                        rems = rems || disabled == "remove";    // どれか一つでも表示可能なレイヤーがあればパネルを表示
-                        document.getElementById(key).classList[disabled]("d-none");
+                        const hasData = key === 'background' || Layers[key]?.geojson?.length > 0;
+                        const visible = hasData && (palette[key].zoom ?? 0) <= acquisitionZoom;
+                        document.getElementById(key).classList.toggle('d-none', !visible);
+                        hasVisibleRows ||= visible;
                     }
-                    if (rems) {
-                        document.getElementById(panel.groupGlot).classList.remove("d-none");
-                    } else {
-                        document.getElementById(panel.groupGlot).classList.add("d-none");
-                    }
-
+                    document.getElementById(panel.groupGlot).classList.toggle('d-none', !hasVisibleRows);
                 }
                 customMap.classList.remove("d-none");          // Hide Custom Area
                 makeMap.classList.add("d-none");            // Hide MakeMap button

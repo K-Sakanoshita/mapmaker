@@ -91,7 +91,7 @@
     "save_png": {"ja": "PNG画像を保存", "en": "Save PNG image"},
     "save_svg": {"ja": "SVG画像を保存（編集可能）", "en": "Save editable SVG image"},
     "save_metadata": {"ja": "メタ情報をダウンロード（JSON）", "en": "Download metadata (JSON)"},
-    "save_reset_label": {"ja": "再選択", "en": "Reselect area"},
+    "save_reset_label": {"ja": "作り直す", "en": "Start over"},
     "sheet_styles": {"ja": "地図の調整", "en": "Adjust map"},
     "sheet_facilities": {"ja": "施設選択", "en": "Select places"},
     "sheet_open": {"ja": "編集パネルを開く", "en": "Open editing panel"},
@@ -361,7 +361,7 @@
         "ja": "ダウンロードデータの作成に失敗しました。もう一度お試しください。",
         "en": "Failed to prepare the download. Please try again."
     },
-    "restart_title": {"ja": "範囲を選び直す", "en": "Choose area again"},
+    "restart_title": {"ja": "地図を作り直しますか？", "en": "Start over?"},
     "location": {
         "ja": "現在地を表示",
         "en": "Show current location."
@@ -425,6 +425,14 @@
         "ja": "A3横",
         "en": "A3 landscape"
     },
+    "palette_tourism": {"ja": "観光・散策", "en": "Sightseeing & walks"},
+    "palette_accessibility": {"ja": "バリアフリー", "en": "Accessibility"},
+    "palette_guide": {"ja": "案内図", "en": "Guide map"},
+    "palette_retro": {"ja": "レトロ散策", "en": "Retro walk"},
+    "palette_nature": {"ja": "水辺と緑", "en": "Water & greenery"},
+    "palette_accessible": {"ja": "色の見分けやすさ重視", "en": "Color vision-friendly"},
+    "palette_wheelchair": {"ja": "車椅子向けの歩行地図", "en": "Paths and steps for wheelchairs"},
+    "palette_wheelchair_note": {"ja": "青は歩道・小道など、橙は階段。通行できるかどうかは示しません。", "en": "Blue: footpaths and paths. Orange: steps. Access is not indicated."},
     "color_palette": {
         "ja": "カラーパレット",
         "en": "color palette"
@@ -646,6 +654,7 @@
         "ja": "遊戯・競技コース",
         "en": "Rides / race courses"
     },
+    "menu_tactile_paving": {"ja": "点字ブロック", "en": "Tactile paving"},
     "menu_highway_alley": {
         "ja": "路地小道",
         "en": "Pathway"

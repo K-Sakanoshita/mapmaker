@@ -133,6 +133,13 @@ class initialize {
             }));
             // Publish configuration only after every HTML/config/language file is valid.
             const config = Object.assign({}, ...values.slice(2, -1));
+            for (const [name, theme] of Object.entries(config.paletteThemes || {})) {
+                config.style[name] = Object.fromEntries(Object.entries(config.style.color).map(([key, style]) =>
+                    [key, { ...style, ...theme.layers[key] }]));
+                for (const [key, point] of Object.entries(config.pointStyle)) {
+                    point.palette[name] = { ...point.palette.color, ...theme.points?.[key] };
+                }
+            }
             MapPresets.apply(config);
             config.category_keys = Object.keys(config.category);
             currentFile = "./data/glot.json";

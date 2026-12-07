@@ -48,8 +48,11 @@ assert.ok(selected('park',{type:'way',tags:{landuse:'recreation_ground'}}));
 assert.ok(selected('park',{type:'node',tags:{'tower:type':'bell_tower'}}));
 assert.ok(selected('railway',{type:'way',tags:{service:'yard'}}));
 assert.ok(selected('building',{type:'relation',tags:{type:'building'}}));
+assert.ok(selected('tactile_paving',{type:'node',tags:{tactile_paving:'yes'}}));
+assert.ok(selected('tactile_paving',{type:'way',tags:{tactile_paving:'yes'}}));
+assert.equal(selected('tactile_paving',{type:'node',tags:{tactile_paving:'no'}}),false);
 const box=vm.createContext({console:{log(){}}});
-for(const file of ['lib/vendor/osmtogeojson.js','lib/osm/classifier.js','lib/geometry/simplify.js','lib/osm/map-data.js','lib/osm/query.js'])vm.runInContext(fs.readFileSync(file,'utf8'),box);
+for(const file of ['lib/vendor/osmtogeojson.js','lib/osm/classifier.js','lib/geometry/simplify.js','lib/osm/map-data.js','lib/osm/query.js','lib/application/overpass-controller.js'])vm.runInContext(fs.readFileSync(file,'utf8'),box);
 const fixture=require('./helpers/osm-fixture.cjs')([135,35]);
 let nextId=100000;
 for(const tags of [{natural:'peak'},{amenity:'waste_basket'},{man_made:'manhole'},{highway:'bus_stop'},{waterway:'waterfall'},{historic:'memorial'}])fixture.elements.push({type:'node',id:nextId++,lat:35,lon:135,tags});
@@ -57,6 +60,9 @@ for(const tags of [{natural:'peak'},{amenity:'waste_basket'},{man_made:'manhole'
 fixture.elements.push({type:'node',id:nextId++,lat:35.01,lon:135.01},{type:'node',id:nextId++,lat:35.01,lon:135.02},{type:'node',id:nextId++,lat:35.02,lon:135.02});
 const ring=nextId++;fixture.elements.push({type:'way',id:ring,nodes:[ring-3,ring-2,ring-1,ring-3]});
 fixture.elements.push({type:'relation',id:nextId++,tags:{type:'multipolygon',natural:'water'},members:[{type:'way',ref:ring,role:'outer'}]});
+const tactileNode=nextId++, tactileWay=nextId++;
+fixture.elements.push({type:'node',id:tactileNode,lat:35,lon:135,tags:{tactile_paving:'yes'}});
+fixture.elements.push({type:'way',id:tactileWay,nodes:[ring-3,ring-2],tags:{highway:'footway',tactile_paving:'yes',layer:'1'}});
 const byId=new Map(fixture.elements.map(e=>[`${e.type}/${e.id}`,e]));
 function query(selectors){
  const roots=fixture.elements.filter(e=>selectors.some(selector=>matches(selector,e))),seen=new Set(roots.map(e=>`${e.type}/${e.id}`)),extra=[];
@@ -75,4 +81,17 @@ for(const keys of [...categories.map(k=>[k]),['sea','building'],['park','barrier
 }
 const before=query(categories.flatMap(k=>previous[k])),after=query(categories.flatMap(k=>osm[k].overpass));
 assert.ok(after.elements.length<before.elements.length,'unneeded elements are removed before conversion');
+const tactileKeys=['tactile_paving','highway_alley'];
+const tactile=convert(query(tactileKeys.flatMap(k=>osm[k].overpass)),tactileKeys).filter(item=>item.targets.includes('tactile_paving'));
+assert.deepEqual(tactile.map(item=>item.feature.id),[`node/${tactileNode}`,`way/${tactileWay}`]);
+assert.deepEqual(tactile[1].targets,tactileKeys.slice().reverse());
+box.Conf={osm};
+box.tactileAnswer={geojson:tactile.map(item=>item.feature),targets:tactile.map(item=>item.targets)};
+const rendered=vm.runInContext("new OverPassControl().get_target(tactileAnswer,'tactile_paving')",box);
+assert.equal(rendered[0].geometry.type,'Polygon');
+assert.equal(rendered[0].geometry.coordinates[0].length,5);
+assert.equal(tactile[0].feature.geometry.type,'Point','the source feature remains an OSM node');
+assert.equal(rendered[1].geometry.type,'LineString');
+assert.equal(rendered[1].properties.layer,'1');
+assert.equal(rendered[1].properties.highway,undefined,'the overlay is not a second road');
 console.log(`PASS ${covered} category/type/tag cases, standalone categories, tunnel rules, multipolygon/building dependencies and real conversion parity; fixture elements ${before.elements.length} -> ${after.elements.length}`);

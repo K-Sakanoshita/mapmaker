@@ -35,6 +35,7 @@
                 "highway_primary",
                 "highway_standard",
                 "highway_substandard",
+                "tactile_paving",
                 "highway_alley",
                 "highway_step"
             ]
@@ -243,6 +244,153 @@
             }
         }
     },
+    "paletteThemes": {
+        "guide": {
+            "layers": {
+                "background": {"color": "#fbfaf7"},
+                "sea": {"color": "#d8ebf3"},
+                "waterArea": {"color": "#d8ebf3"},
+                "waterLine": {"color": "#99bdd0"},
+                "wetland": {"color": "#d9ede8"},
+                "park": {"color": "#e0edda"},
+                "garden": {"color": "#e2eed9"},
+                "forest": {"color": "#d4e5d0"},
+                "greenLine": {"color": "#85a586"},
+                "farmland": {"color": "#ecebd9"},
+                "site": {"color": "#ede6d4"},
+                "pedestrian": {"color": "#ece9e2"},
+                "parking": {"color": "#e7e6e1"},
+                "building": {"color": "#dedbd6"},
+                "station": {"color": "#c8c0b6"},
+                "railway": {"color": "#6d6e76"},
+                "highway_alley": {"color": "#a89f92"},
+                "highway_step": {"color": "#81756b"},
+                "highway_substandard": {"color": "#ded8ce"},
+                "highway_standard": {"color": "#c6bbab"},
+                "highway_primary": {"color": "#bca677"},
+                "highway_motorway": {"color": "#a89270"},
+                "recreation_track": {"color": "#a88b84"},
+                "barrier": {"color": "#b0a69a"}
+            },
+            "points": { "tree": { "lineColor": "#85a586", "fillColor": "#b7ceb4" } }
+        },
+        "retro": {
+            "layers": {
+                "background": {"color": "#f7efdc"},
+                "sea": {"color": "#a7c3c9"},
+                "waterArea": {"color": "#a7c3c9"},
+                "waterLine": {"color": "#789ea7"},
+                "wetland": {"color": "#b6caca"},
+                "park": {"color": "#c8cba7"},
+                "garden": {"color": "#c2c49d"},
+                "forest": {"color": "#aab28b"},
+                "greenLine": {"color": "#77835c"},
+                "farmland": {"color": "#e2d5ab"},
+                "site": {"color": "#e8d2a6"},
+                "pedestrian": {"color": "#ecdabf"},
+                "parking": {"color": "#e1cfb8"},
+                "building": {"color": "#c29581"},
+                "station": {"color": "#b87c65"},
+                "railway": {"color": "#604d43"},
+                "highway_alley": {"color": "#977363"},
+                "highway_step": {"color": "#785749"},
+                "highway_substandard": {"color": "#ddc4a4"},
+                "highway_standard": {"color": "#c7a47e"},
+                "highway_primary": {"color": "#bd9256"},
+                "highway_motorway": {"color": "#9f6f49"},
+                "recreation_track": {"color": "#a87769"},
+                "barrier": {"color": "#9e7c64"}
+            },
+            "points": { "tree": { "lineColor": "#77835c", "fillColor": "#aab28b" } }
+        },
+        "nature": {
+            "layers": {
+                "background": {"color": "#f2f5ef"},
+                "sea": {"color": "#a3d5da"},
+                "waterArea": {"color": "#a3d5da"},
+                "waterLine": {"color": "#3d8995"},
+                "wetland": {"color": "#b3d8cc"},
+                "park": {"color": "#b7d7ad"},
+                "garden": {"color": "#a5c9a3"},
+                "forest": {"color": "#8bb695"},
+                "greenLine": {"color": "#527d65"},
+                "farmland": {"color": "#dbe1b8"},
+                "site": {"color": "#e3e6d8"},
+                "pedestrian": {"color": "#f6e5ab"},
+                "parking": {"color": "#dedfd9"},
+                "building": {"color": "#d3d8d5"},
+                "station": {"color": "#b0bbb7"},
+                "railway": {"color": "#596462"},
+                "highway_alley": {"color": "#a7894a"},
+                "highway_step": {"color": "#896c34"},
+                "highway_substandard": {"color": "#d1d3cc"},
+                "highway_standard": {"color": "#bbbfb5"},
+                "highway_primary": {"color": "#a4aba2"},
+                "highway_motorway": {"color": "#7e8984"},
+                "recreation_track": {"color": "#877655"},
+                "barrier": {"color": "#88988d"}
+            },
+            "points": { "tree": { "lineColor": "#527d65", "fillColor": "#8bb695" } }
+        },
+        "accessible": {
+            "layers": {
+                "background": {"color": "#fafafa"},
+                "sea": {"color": "#9ecae1", "lineColor": "#246282", "width": 1},
+                "waterArea": {"color": "#9ecae1", "lineColor": "#246282", "width": 1},
+                "waterLine": {"color": "#246282"},
+                "wetland": {"color": "#c0d8eb", "lineColor": "#476582", "width": 1},
+                "park": {"color": "#f4e5a3", "lineColor": "#736331", "width": 1},
+                "garden": {"color": "#f4e5a3", "lineColor": "#736331", "width": 1},
+                "forest": {"color": "#dac781", "lineColor": "#736331", "width": 1},
+                "greenLine": {"color": "#736331"},
+                "farmland": {"color": "#f2edcf"},
+                "site": {"color": "#eee2f3"},
+                "pedestrian": {"color": "#f0d8bb"},
+                "parking": {"color": "#e5e5e5"},
+                "building": {"color": "#d5d5d5", "lineColor": "#666666"},
+                "station": {"color": "#c5bace"},
+                "railway": {"color": "#27252c"},
+                "highway_alley": {"color": "#69535f"},
+                "highway_step": {"color": "#4b3946"},
+                "highway_substandard": {"color": "#a3a0a5"},
+                "highway_standard": {"color": "#756f77"},
+                "highway_primary": {"color": "#965019"},
+                "highway_motorway": {"color": "#71384f"},
+                "recreation_track": {"color": "#735790"},
+                "barrier": {"color": "#626262"}
+            },
+            "points": { "tree": { "lineColor": "#736331", "fillColor": "#dac781" } }
+        },
+        "wheelchair": {
+            "layers": {
+                "background": {"color": "#fbfbfa"},
+                "sea": {"color": "#e4eaed"},
+                "waterArea": {"color": "#e4eaed"},
+                "waterLine": {"color": "#b6c2c8"},
+                "wetland": {"color": "#e2e7e7"},
+                "park": {"color": "#e7ebe7"},
+                "garden": {"color": "#e7ebe7"},
+                "forest": {"color": "#d7ded8"},
+                "greenLine": {"color": "#a9b5ac"},
+                "farmland": {"color": "#eeeee7"},
+                "site": {"color": "#eeece8"},
+                "pedestrian": {"color": "#bddbed", "lineColor": "#005a9c", "width": 1},
+                "parking": {"color": "#ebebeb"},
+                "building": {"color": "#dedede"},
+                "station": {"color": "#cfd1d5"},
+                "railway": {"color": "#696d75"},
+                "highway_substandard": {"color": "#dbdcdd"},
+                "highway_standard": {"color": "#c5c8cb"},
+                "highway_primary": {"color": "#b4b8be"},
+                "highway_motorway": {"color": "#9da3ab"},
+                "recreation_track": {"color": "#b1a6ae"},
+                "barrier": {"color": "#95999d"},
+                "highway_alley": {"color": "#005a9c", "width": 2.5, "dashArray": null, "linecap": "round"},
+                "highway_step": {"color": "#ab4819", "width": 3, "dashArray": "2 3", "linecap": "butt"}
+            },
+            "points": { "tree": { "lineColor": "#8f9b91", "fillColor": "#c4ccc6" } }
+        }
+    },
     "style": {
         "color": {
             "background": {
@@ -368,6 +516,17 @@
                 "type": "line",
                 "color": "#a9847d",
                 "width": 1.0,
+                "dashArray": null,
+                "linecap": "round"
+            },
+            "tactile_paving": {
+                "drawOrder": 1000,
+                "zoom": 15.5,
+                "type": "line",
+                "fillPolygons": true,
+                "color": "#ffd353",
+                "lineColor": "#8b5a00",
+                "width": 2,
                 "dashArray": null,
                 "linecap": "round"
             },
@@ -593,6 +752,17 @@
                 "type": "line",
                 "color": "#686868",
                 "width": 1.0,
+                "dashArray": null,
+                "linecap": "round"
+            },
+            "tactile_paving": {
+                "drawOrder": 1000,
+                "zoom": 15.5,
+                "type": "line",
+                "fillPolygons": true,
+                "color": "#eeeeee",
+                "lineColor": "#474747",
+                "width": 2,
                 "dashArray": null,
                 "linecap": "round"
             },
@@ -828,6 +998,17 @@
                 "type": "line",
                 "color": "#444444",
                 "width": 1.0,
+                "dashArray": null,
+                "linecap": "round"
+            },
+            "tactile_paving": {
+                "drawOrder": 1000,
+                "zoom": 15.5,
+                "type": "line",
+                "fillPolygons": true,
+                "color": "#ffffff",
+                "lineColor": "#333333",
+                "width": 2,
                 "dashArray": null,
                 "linecap": "round"
             },
